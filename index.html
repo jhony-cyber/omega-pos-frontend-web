@@ -1,0 +1,366 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Omega POS MVP</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand-mark">
+          <img id="sidebar-logo" alt="Logo del negocio" hidden />
+          <div id="sidebar-logo-fallback" class="brand-fallback">O</div>
+        </div>
+        <div>
+          <p class="eyebrow" id="platform-brand">Grupo Omega</p>
+          <h1 id="platform-name">Omega POS</h1>
+          <p class="muted" id="platform-tagline">Sistema adaptable para negocios pequenos en Nicaragua.</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="ventas">Ventas</button>
+        <button class="nav-btn" data-view="clientes">Clientes</button>
+        <button class="nav-btn" data-view="compras">Compras</button>
+        <button class="nav-btn" data-view="inventario">Inventario</button>
+        <button class="nav-btn" data-view="reportes">Reportes</button>
+        <button class="nav-btn" data-view="configuracion">Configuracion</button>
+      </nav>
+
+      <div class="card compact glassy">
+        <p class="label">Modo actual</p>
+        <h3 id="business-name-label">Mi Negocio</h3>
+        <p class="muted" id="business-type-label">mini-market</p>
+        <p class="muted" id="sidebar-slogan">Sistema adaptable para negocios pequenos en Nicaragua.</p>
+        <div class="mini-meta">
+          <span id="business-phone-label">Sin telefono</span>
+          <span id="business-address-label">Sin direccion</span>
+        </div>
+      </div>
+
+      <div class="card compact helper-card">
+        <p class="label">Usuario activo</p>
+        <h3 id="sidebar-active-user">Programador</h3>
+        <p class="muted" id="sidebar-active-role">programador</p>
+        <label class="quick-user-switch">Cambiar usuario<select id="sidebar-user-switch" class="input"></select></label>
+        <label id="sidebar-branch-switch-wrap" class="quick-user-switch hidden">Cambiar sucursal<select id="sidebar-branch-switch" class="input"></select></label>
+        <div id="sidebar-permission-summary" class="stack compact-stack"></div>
+        <div id="session-status" class="permission-note session-note"></div>
+        <button class="ghost wide" id="lock-session-btn" type="button">Bloquear sesion</button>
+      </div>
+
+      <div class="card compact helper-card">
+        <p class="label">Atajos utiles</p>
+        <div id="shortcut-list" class="shortcut-list"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="view active" id="view-dashboard">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Resumen ejecutivo</p>
+            <h2 id="hero-title">Vende mas, controla mejor</h2>
+            <p class="muted" id="hero-subtitle">Este MVP funciona offline en el navegador y guarda la informacion localmente.</p>
+            <div class="hero-tags">
+              <span class="badge soft" id="hero-business-type">mini-market</span>
+              <span class="badge soft hidden" id="hero-company-tag">Empresa</span>
+              <span class="badge soft" id="hero-tax-tag">IVA 15%</span>
+              <span class="badge soft hidden" id="hero-branch-tag">Sucursal</span>
+              <span class="badge soft" id="hero-user-tag">Vendedor activo</span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button class="primary" id="seed-template-btn" type="button">Cargar plantilla del rubro</button>
+            <button class="ghost" id="open-shift-btn" type="button">Abrir turno</button>
+            <button class="ghost" id="close-shift-btn" type="button">Cerrar turno</button>
+            <button class="ghost" id="print-closure-btn" type="button">Imprimir cierre</button>
+          </div>
+        </div>
+
+        <div class="stats-grid six">
+          <article class="stat-card"><p class="label">Ventas hoy</p><h3 id="sales-today">C$ 0.00</h3></article>
+          <article class="stat-card"><p class="label">Ventas del mes</p><h3 id="sales-month">C$ 0.00</h3></article>
+          <article class="stat-card"><p class="label">Utilidad hoy</p><h3 id="profit-today">C$ 0.00</h3></article>
+          <article class="stat-card"><p class="label">Ctas. por cobrar</p><h3 id="receivables-total">C$ 0.00</h3></article>
+          <article class="stat-card"><p class="label">Ctas. por pagar</p><h3 id="payables-total">C$ 0.00</h3></article>
+          <article class="stat-card danger"><p class="label">Stock bajo</p><h3 id="low-stock-count">0</h3></article>
+        </div>
+
+        <div class="panel-grid dashboard-grid four-col">
+          <article class="card dashboard-card"><div class="card-header"><h3>Productos con stock bajo</h3></div><div id="low-stock-list" class="stack dashboard-feed"></div></article>
+          <article class="card dashboard-card"><div class="card-header"><h3>Ventas recientes</h3></div><div id="recent-sales-list" class="stack dashboard-feed"></div></article>
+          <article class="card dashboard-card"><div class="card-header"><h3>Top vendedores</h3></div><div id="top-sellers-list" class="stack dashboard-feed"></div></article>
+          <article class="card dashboard-card"><div class="card-header"><h3>Turno actual</h3></div><div id="shift-status-panel" class="stack dashboard-feed"></div></article>
+          <article class="card"><div class="card-header"><h3>Salud del sistema</h3></div><div id="system-health-list" class="stack"></div></article>
+          <article class="card"><div class="card-header"><h3>Pre-cloud</h3></div><div id="cloud-readiness-list" class="stack"></div></article>
+          <article class="card"><div class="card-header"><h3>Mapa de modulos</h3></div><div id="module-status-list" class="stack"></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-ventas">
+        <div class="content-grid ventas-layout">
+          <article class="card">
+            <div class="card-header split-mobile">
+              <h3>Catalogo</h3>
+              <div class="inline-tools"><input id="barcode-input" class="input" type="search" placeholder="Escanear codigo o SKU (ej: 123*2)" /><input id="product-search" class="input" type="search" placeholder="Buscar producto" /></div>
+            </div>
+            <div id="catalog-grid" class="catalog-grid"></div>
+          </article>
+
+          <article class="card cart-card">
+            <div class="card-header"><h3>Venta actual</h3></div>
+            <div id="cart-list" class="stack"></div>
+            <div class="cart-summary">
+              <div class="line"><span>Subtotal</span><strong id="cart-subtotal">C$ 0.00</strong></div>
+              <div class="line"><span>Descuento lineas</span><strong id="cart-line-discount">C$ 0.00</strong></div>
+              <div class="line"><span>Descuento general</span><strong id="cart-discount">C$ 0.00</strong></div>
+              <div class="line"><span>Impuesto</span><strong id="cart-tax">C$ 0.00</strong></div>
+              <div class="line total"><span>Total</span><strong id="cart-total">C$ 0.00</strong></div>
+            </div>
+            <div class="checkout-grid advanced-grid">
+              <select id="customer-select" class="input"></select>
+              <select id="seller-select" class="input"></select>
+              <select id="sale-mode" class="input"><option value="contado">Venta de contado</option><option value="credito">Venta al credito</option></select>
+              <select id="payment-method" class="input"><option value="efectivo">Efectivo</option><option value="transferencia">Transferencia</option><option value="tarjeta">Tarjeta</option><option value="mixto">Pago mixto</option></select>
+              <select id="mixed-method" class="input hidden"><option value="tarjeta">Tarjeta</option><option value="transferencia">Transferencia</option></select>
+              <input id="mixed-amount" class="input hidden" type="number" min="0" step="0.01" placeholder="Monto tarjeta/transferencia" />
+              <select id="discount-type" class="input"><option value="amount">Descuento general en C$</option><option value="percent">Descuento general en %</option></select>
+              <input id="discount-value" class="input" type="number" min="0" step="0.01" placeholder="0.00" />
+              <input id="cash-received" class="input" type="number" min="0" step="0.01" placeholder="Efectivo recibido" />
+              <input id="change-due" class="input" type="text" value="Cambio: C$ 0.00" readonly />
+              <input id="customer-name" class="input" type="text" placeholder="Nota o cliente rapido opcional" />
+              <input id="table-number" class="input hidden" type="text" list="restaurant-table-options" placeholder="Mesa / pedido" />
+            </div>
+            <datalist id="restaurant-table-options"></datalist>
+            <div class="double-actions wide-actions">
+              <button class="primary" id="checkout-btn">Cobrar venta</button>
+              <button class="ghost" id="save-hold-btn">Guardar HOLD</button>
+              <button class="ghost" id="clear-cart-btn">Vaciar carrito</button>
+            </div>
+            <div class="card inset-card">
+              <div class="card-header"><h3>Ventas en espera</h3></div>
+              <div id="holds-list" class="stack"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-clientes">
+        <div class="panel-grid two-col-wide">
+          <article class="card"><div class="card-header split-mobile"><h3>Clientes</h3><input id="customer-search" class="input" type="search" placeholder="Buscar cliente" /></div><div id="customers-list" class="stack"></div></article>
+          <article class="card"><div class="card-header"><h3>Agregar o editar cliente</h3></div><form id="customer-form" class="form-grid"><input type="hidden" id="customer-id" /><label>Nombre<input id="customer-name-field" class="input" required /></label><label>Telefono<input id="customer-phone-field" class="input" /></label><label>Correo<input id="customer-email-field" class="input" type="email" /></label><label>Direccion<input id="customer-address-field" class="input" /></label><label>Notas<input id="customer-notes-field" class="input" placeholder="Preferencias, recordatorios, etc" /></label><label>Limite de credito<input id="customer-credit-limit-field" class="input" type="number" min="0" step="0.01" /></label><div class="double-actions"><button class="primary" type="submit">Guardar cliente</button><button class="ghost" type="button" id="reset-customer-form">Limpiar</button></div></form></article>
+        </div>
+        <article class="card"><div class="card-header"><h3>Cuentas por cobrar</h3></div><div id="receivables-list" class="stack"></div></article>
+      </section>
+
+      <section class="view" id="view-compras">
+        <div class="panel-grid two-col-wide">
+          <article class="card"><div class="card-header split-mobile"><h3>Proveedores</h3><input id="supplier-search" class="input" type="search" placeholder="Buscar proveedor" /></div><div id="suppliers-list" class="stack"></div></article>
+          <article class="card"><div class="card-header"><h3>Agregar o editar proveedor</h3></div><form id="supplier-form" class="form-grid"><input type="hidden" id="supplier-id" /><label>Nombre<input id="supplier-name-field" class="input" required /></label><label>Contacto<input id="supplier-contact-field" class="input" /></label><label>Telefono<input id="supplier-phone-field" class="input" /></label><label>Direccion<input id="supplier-address-field" class="input" /></label><div class="double-actions"><button class="primary" type="submit">Guardar proveedor</button><button class="ghost" type="button" id="reset-supplier-form">Limpiar</button></div></form></article>
+        </div>
+
+        <div class="panel-grid two-col-wide">
+          <article class="card"><div class="card-header"><h3>Registrar compra</h3></div><form id="purchase-form" class="form-grid"><label>Proveedor<select id="purchase-supplier-select" class="input"></select></label><label>Producto<select id="purchase-product-select" class="input"></select></label><label>Cantidad<input id="purchase-quantity" class="input" type="number" min="1" step="1" required /></label><label>Costo unitario<input id="purchase-cost" class="input" type="number" min="0" step="0.01" required /></label><label>Forma de pago<select id="purchase-payment-type" class="input"><option value="contado">Contado</option><option value="credito">Credito</option></select></label><label>Nota<input id="purchase-note" class="input" /></label><button class="primary" type="submit">Guardar compra</button></form></article>
+          <article class="card"><div class="card-header"><h3>Cuentas por pagar</h3></div><div id="payables-list" class="stack"></div></article>
+        </div>
+
+        <article class="card"><div class="card-header"><h3>Historial de compras</h3></div><div id="purchases-history" class="stack"></div></article>
+      </section>
+
+      <section class="view" id="view-inventario">
+        <div class="content-grid inventory-layout">
+          <article class="card"><div class="card-header split-mobile"><h3>Productos</h3><input id="inventory-search" class="input" type="search" placeholder="Buscar por nombre, categoria, barcode, SKU o lote" /></div><div id="inventory-table" class="table-like"></div></article>
+          <article class="card">
+            <div class="card-header"><h3>Agregar o editar producto</h3></div>
+            <div class="inventory-guide">
+              <div class="inventory-guide-item"><strong>Nombre:</strong><span>Como lo vera caja y el cliente.</span></div>
+              <div class="inventory-guide-item"><strong>Barcode:</strong><span>Codigo para escaner o busqueda rapida.</span></div>
+              <div class="inventory-guide-item"><strong>SKU:</strong><span>Codigo interno tuyo para control.</span></div>
+              <div class="inventory-guide-item"><strong>Lote/Caducidad:</strong><span>Ideal para farmacia, alimentos o productos por partida.</span></div>
+              <div class="inventory-guide-item"><strong>Precio/Costo:</strong><span>Venta al cliente y costo real para utilidad.</span></div>
+              <div class="inventory-guide-item"><strong>Stock minimo:</strong><span>Cantidad desde la que el POS te avisa.</span></div>
+            </div>
+            <form id="product-form" class="form-grid">
+              <input type="hidden" id="product-id" />
+              <label>Nombre<input id="product-name" class="input" required placeholder="Ej: Cemento gris 42.5 kg" /><small class="field-help">Nombre comercial que vera el cajero al vender.</small></label>
+              <label>Categoria<input id="product-category" class="input" required placeholder="Ej: Construccion, Bebidas, Farmacia" /><small class="field-help">Agrupa productos para orden y reportes.</small></label>
+              <label>Codigo de barras<input id="product-barcode" class="input" placeholder="Codigo para escaner" /><small class="field-help">Sirve para lector de barras o busqueda exacta.</small></label>
+              <label>SKU<input id="product-sku" class="input" placeholder="Codigo interno corto" /><small class="field-help">Tu codigo interno si no quieres depender del barcode.</small></label>
+              <label>Unidad / presentacion<input id="product-unit" class="input" placeholder="unidad, kg, lb, L, caja" /><small class="field-help">Como se vende: unidad, libra, litro, caja, etc.</small></label>
+              <label>Lote<input id="product-lot" class="input" placeholder="Lote o partida" /><small class="field-help">Util para trazabilidad, farmacia, ferreteria o alimentos.</small></label>
+              <label>Caducidad<input id="product-expiry" class="input" type="date" /><small class="field-help">Fecha de vencimiento si el producto expira.</small></label>
+              <label>Precio<input id="product-price" class="input" type="number" min="0" step="0.01" required placeholder="0.00" /><small class="field-help">Precio de venta al cliente.</small></label>
+              <label>Costo<input id="product-cost" class="input" type="number" min="0" step="0.01" required placeholder="0.00" /><small class="field-help">Costo de compra para calcular utilidad.</small></label>
+              <label>Stock<input id="product-stock" class="input" type="number" min="0" step="1" required placeholder="0" /><small class="field-help">Existencia actual disponible para vender.</small></label>
+              <label>Stock minimo<input id="product-min-stock" class="input" type="number" min="0" step="1" required placeholder="0" /><small class="field-help">Desde esta cantidad el sistema lo marca en alerta.</small></label>
+              <div class="double-actions"><button class="primary" type="submit">Guardar producto</button><button class="ghost" type="button" id="reset-product-form">Limpiar</button></div>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-reportes">
+        <div class="panel-grid reports-top three-col">
+          <article class="card"><div class="card-header"><h3>Resumen general</h3></div><div id="report-summary" class="stack"></div></article>
+          <article class="card"><div class="card-header"><h3>Acciones comerciales</h3></div><div class="stack"><button class="ghost wide" id="print-last-ticket-btn" type="button">Imprimir ultimo ticket</button><button class="ghost wide" id="export-sales-csv-btn" type="button">Exportar ventas CSV</button><button class="ghost wide" id="export-purchases-csv-btn" type="button">Exportar compras CSV</button><button class="ghost wide" id="export-data-btn" type="button">Exportar datos JSON</button><label class="file-input wide">Importar datos JSON<input type="file" id="import-data-input" accept="application/json" /></label></div><ul class="list compact-list"><li>Tickets y cierres</li><li>Clientes y credito</li><li>Compras y proveedores</li><li>Logs y stock movements</li></ul></article>
+          <article class="card"><div class="card-header"><h3>Caja y turnos</h3></div><div class="stack"><div class="inline-tools"><button class="ghost wide" id="cash-in-btn" type="button">Ingreso de caja</button><button class="ghost wide" id="cash-out-btn" type="button">Salida de caja</button></div><div id="cash-summary" class="stack"></div></div></article>
+        </div>
+        <article class="card"><div class="card-header split-mobile"><h3>Historial de ventas</h3><div class="inline-tools"><input id="sales-filter-start" class="input" type="date" placeholder="Desde" /><input id="sales-filter-end" class="input" type="date" placeholder="Hasta" /><input id="sales-filter-month" class="input" type="month" /></div></div><div id="sales-history" class="stack"></div></article>
+        <div class="panel-grid reports-top four-col">
+          <article class="card"><div class="card-header"><h3>Ventas por metodo</h3></div><div id="sales-by-method" class="stack"></div></article>
+          <article class="card"><div class="card-header"><h3>Ventas por vendedor</h3></div><div id="sales-by-seller" class="stack"></div></article>
+          <article class="card"><div class="card-header"><h3>Ventas por hora</h3></div><div id="sales-by-hour" class="stack"></div></article>
+          <article class="card"><div class="card-header"><h3>Ventas por categoria</h3></div><div id="sales-by-category" class="stack"></div></article>
+        </div>
+        <article class="card"><div class="card-header"><h3>Devoluciones registradas</h3></div><div id="returns-history" class="stack"></div></article>
+        <div class="panel-grid two-col-wide">
+          <article class="card"><div class="card-header"><h3>Movimientos de stock</h3></div><div id="stock-movements-history" class="stack"></div></article>
+          <article class="card"><div class="card-header"><h3>Logs del sistema</h3></div><div id="logs-history" class="stack"></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-configuracion">
+        <div class="panel-grid config-grid">
+          <article class="card">
+            <div class="card-header"><h3>Identidad del negocio</h3></div>
+            <form id="settings-form" class="form-grid">
+              <label>Nombre del negocio<input id="business-name" class="input" /></label>
+              <label>Tipo de negocio<select id="business-type" class="input"><option value="restaurante">Restaurante</option><option value="bar">Bar</option><option value="bar-restaurante">Bar y restaurante</option><option value="ferreteria">Ferreteria</option><option value="mini-market">Mini-market</option><option value="pulperia">Pulperia</option></select></label>
+              <label>Nuevo rubro<div class="inline-field"><input id="business-type-custom" class="input" type="text" placeholder="Ej: Farmacia" /><button class="ghost" type="button" id="add-business-type-btn">Agregar</button></div></label>
+              <label id="restaurant-tables-wrapper" class="hidden">Mesas del restaurante<input id="restaurant-tables" class="input" placeholder="Mesa 1, Mesa 2, Terraza 1" /></label>
+              <label>Eslogan<input id="business-slogan" class="input" placeholder="Tu negocio, mas ordenado" /></label>
+              <label>Telefono<input id="business-phone" class="input" placeholder="+505 ..." /></label>
+              <label>Direccion<input id="business-address" class="input" placeholder="Granada, Nicaragua" /></label>
+              <label>Moneda<select id="currency-code" class="input"><option value="NIO">NIO (Cordoba)</option><option value="USD">USD (Dolar)</option><option value="CRC">CRC (Colon)</option><option value="GTQ">GTQ (Quetzal)</option><option value="HNL">HNL (Lempira)</option><option value="MXN">MXN (Peso)</option><option value="EUR">EUR (Euro)</option></select></label>
+              <label>Formato regional<select id="currency-locale" class="input"><option value="es-NI">Espanol Nicaragua</option><option value="es-CR">Espanol Costa Rica</option><option value="es-GT">Espanol Guatemala</option><option value="es-HN">Espanol Honduras</option><option value="es-MX">Espanol Mexico</option><option value="es-ES">Espanol Espana</option><option value="en-US">English US</option></select></label>
+              <label class="checkbox-row">Facturacion fiscal<input id="fiscal-enabled" class="checkbox-input" type="checkbox" /></label>
+              <label>Pais fiscal<select id="fiscal-country" class="input"><option value="NI">Nicaragua</option><option value="CR">Costa Rica</option><option value="GT">Guatemala</option><option value="HN">Honduras</option><option value="SV">El Salvador</option><option value="MX">Mexico</option><option value="US">Estados Unidos</option><option value="ES">Espana</option></select></label>
+              <label>ID fiscal (RUC/NIT)<input id="fiscal-id" class="input" /></label>
+              <label>Serie fiscal<input id="fiscal-series" class="input" /></label>
+              <label>Resolucion fiscal<input id="fiscal-resolution" class="input" /></label>
+              <label>Nota fiscal en ticket<input id="fiscal-note" class="input" placeholder="Leyendas o autorizaciones" /></label>
+              <label class="checkbox-row">Control de lotes y caducidad<input id="lot-tracking-enabled" class="checkbox-input" type="checkbox" /></label>
+              <label>Impuesto %<input id="tax-rate" class="input" type="number" min="0" step="0.01" /></label>
+              <label>Color principal<input id="accent-color" class="input color-input" type="color" /></label>
+              <label>Pie de ticket<input id="receipt-footer" class="input" placeholder="Gracias por su compra" /></label>
+              <button class="primary" type="submit">Guardar configuracion</button>
+            </form>
+          </article>
+          <article class="card">
+            <div class="card-header"><h3>Plataforma SaaS</h3></div>
+            <form id="platform-form" class="form-grid">
+              <label>Marca del grupo<input id="platform-brand-input" class="input" placeholder="Grupo Omega" /></label>
+              <label>Nombre de la plataforma<input id="platform-name-input" class="input" placeholder="Omega POS" /></label>
+              <label>Tagline<input id="platform-tagline-input" class="input" placeholder="Plataforma POS para negocios" /></label>
+              <label class="checkbox-row">Mostrar marca del grupo<input id="show-platform-brand" class="checkbox-input" type="checkbox" /></label>
+              <label class="checkbox-row">Modo demo<input id="demo-mode" class="checkbox-input" type="checkbox" /></label>
+              <label class="checkbox-row">Backups automaticos<input id="backup-enabled" class="checkbox-input" type="checkbox" /></label>
+              <label>Intervalo backup (horas)<input id="backup-interval" class="input" type="number" min="1" step="1" /></label>
+              <label>Auto-bloqueo por inactividad (minutos)<input id="auto-lock-minutes" class="input" type="number" min="0" step="1" placeholder="0 desactiva el bloqueo" /></label>
+              <label class="checkbox-row">Forzar modo offline<input id="offline-mode" class="checkbox-input" type="checkbox" /></label>
+              <button class="primary" type="submit">Guardar plataforma</button>
+            </form>
+            <div class="divider"></div>
+            <div class="stack cloud-panel">
+              <div class="card-header cloud-panel-header"><h3>Conexion cloud</h3></div>
+              <div id="cloud-connection-status" class="permission-note">Modo local activo.</div>
+              <form id="cloud-form" class="form-grid">
+                <label>URL backend cloud<input id="cloud-base-url" class="input" placeholder="http://127.0.0.1:4307" /></label>
+                <label>Correo cloud<input id="cloud-email" class="input" type="email" placeholder="programador@omega-pos.local" autocomplete="username" /></label>
+                <label>Contrasena cloud<input id="cloud-password" class="input" type="password" placeholder="Contrasena de acceso cloud" autocomplete="current-password" /></label>
+                <div class="double-actions">
+                  <button class="primary" id="cloud-connect-btn" type="submit">Conectar cloud</button>
+                  <button class="ghost" id="cloud-refresh-btn" type="button">Cargar nube</button>
+                  <button class="ghost" id="cloud-save-btn" type="button">Guardar en nube</button>
+                  <button class="ghost" id="cloud-create-tenant-btn" type="button">Crear empresa cloud</button>
+                  <button class="ghost" id="cloud-disconnect-btn" type="button">Desconectar</button>
+                </div>
+              </form>
+            </div>
+            <div class="divider"></div>
+            <div class="stack">
+              <button class="ghost wide" id="create-backup-btn" type="button">Crear backup ahora</button>
+              <button class="ghost wide" id="sync-now-btn" type="button">Sincronizar pendientes</button>
+              <p class="muted" id="sync-status-label"></p>
+              <div id="backup-list" class="stack"></div>
+              <div id="sync-queue-list" class="stack"></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card-header"><h3>Empresas y sucursales</h3></div>
+            <div class="form-grid">
+              <label>Empresa activa<select id="tenant-select" class="input"></select></label>
+              <label>Nueva empresa<div class="inline-field"><input id="tenant-name" class="input" placeholder="Nombre de empresa" /><button class="ghost" type="button" id="add-tenant-btn">Crear</button></div></label>
+              <label>Sucursal activa<select id="branch-select" class="input"></select></label>
+              <label>Nueva sucursal<div class="inline-field"><input id="branch-name" class="input" placeholder="Nombre de sucursal" /><button class="ghost" type="button" id="add-branch-btn">Crear</button></div></label>
+            </div>
+            <div class="permission-note">Cada empresa y sucursal mantiene datos aislados de inventario, ventas y clientes.</div>
+          </article>
+          <article class="card">
+            <div class="card-header"><h3>Equipo y marca</h3></div>
+            <div class="logo-panel">
+              <div class="logo-preview-card"><img id="settings-logo-preview" alt="Logo del negocio" hidden /><div id="settings-logo-fallback" class="brand-fallback large">O</div></div>
+              <label class="file-input wide">Subir logo<input type="file" id="logo-input" accept="image/*" /></label>
+              <button class="ghost wide" id="remove-logo-btn" type="button">Quitar logo</button>
+              <div class="divider"></div>
+              <form id="user-form" class="form-grid">
+                <input type="hidden" id="user-id" />
+                <label>Nombre del empleado<input id="user-name-field" class="input" required /></label>
+                <label>Rol<select id="user-role-field" class="input"><option value="programador">Programador</option><option value="dueno">Dueno</option><option value="gerente">Gerente</option><option value="cajero">Cajero</option><option value="mesero">Mesero</option></select></label>
+                <label>PIN de acceso<input id="user-pin-field" class="input" type="password" inputmode="numeric" placeholder="Minimo 4 digitos" autocomplete="new-password" /></label>
+                <div class="double-actions"><button class="primary" type="submit">Guardar usuario</button><button class="ghost" type="button" id="reset-user-form">Limpiar</button></div>
+              </form>
+              <label>Vendedor activo<select id="active-user-select" class="input"></select></label>
+              <div id="users-list" class="stack"></div>
+              <button class="danger wide" id="reset-app-btn" type="button">Reiniciar demo</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="app-dialog-overlay" class="app-dialog-overlay hidden" aria-hidden="true">
+    <div class="app-dialog-card" role="dialog" aria-modal="true" aria-labelledby="app-dialog-title">
+      <div class="card-header app-dialog-header">
+        <div>
+          <p class="eyebrow" id="app-dialog-eyebrow">Omega POS</p>
+          <h3 id="app-dialog-title">Mensaje</h3>
+        </div>
+        <button class="ghost app-dialog-close" id="app-dialog-close-btn" type="button">Cerrar</button>
+      </div>
+      <div id="app-dialog-body" class="app-dialog-body stack"></div>
+      <label id="app-dialog-input-wrap" class="hidden">Valor<input id="app-dialog-input" class="input" type="text" /></label>
+      <div class="double-actions">
+        <button class="ghost hidden" id="app-dialog-cancel-btn" type="button">Cancelar</button>
+        <button class="primary" id="app-dialog-confirm-btn" type="button">Aceptar</button>
+      </div>
+    </div>
+  </div>
+  <div id="session-lock-overlay" class="session-lock-overlay hidden" aria-hidden="true">
+    <div class="session-lock-card">
+      <p class="eyebrow">Sesion protegida</p>
+      <h2>POS bloqueado</h2>
+      <p class="muted" id="session-lock-message">Ingresa el PIN del usuario activo para continuar.</p>
+      <div class="summary-row">
+        <span>Usuario activo</span>
+        <strong id="session-lock-user">Sin usuario</strong>
+      </div>
+      <label>PIN de desbloqueo<input id="unlock-pin-input" class="input" type="password" inputmode="numeric" placeholder="PIN del usuario activo" autocomplete="current-password" /></label>
+      <div class="double-actions">
+        <button class="primary" id="unlock-session-btn" type="button">Desbloquear</button>
+        <button class="ghost" id="clear-unlock-pin-btn" type="button">Limpiar</button>
+      </div>
+    </div>
+  </div>
+  <template id="catalog-item-template"><button class="catalog-item"><span class="catalog-name"></span><span class="catalog-meta"></span><strong class="catalog-price"></strong></button></template>
+  <script src="./vendor/qrcode-generator.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
+
+
